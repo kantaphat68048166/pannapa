@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ขอโทษนะคั้บแฟนแฟน 💕</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Prompt & Kanit for sweet, clear Thai typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Kanit', 'sans-serif'],
+            display: ['Kanit', 'Prompt', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFF9F5',
+            peach: '#FFE5D9',
+            blush: '#FFD6E0',
+            roseSoft: '#FF8FAB',
+            roseDeep: '#FB6F92',
+            cocoa: '#5C3D3E',
+            cocoaLight: '#8C6566',
+          },
+          boxShadow: {
+            soft: '0 14px 35px -10px rgba(251, 111, 146, 0.22)',
+            card: '0 20px 50px -15px rgba(92, 61, 62, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom keyframe animations for floating hearts, gentle bobbing, and celebration */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-15vh) rotate(25deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes gentleBob {
+      0%, 100% {
+        transform: translateY(0px) rotate(-1deg);
+      }
+      50% {
+        transform: translateY(-9px) rotate(1.5deg);
+      }
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.14);
+      }
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp linear infinite;
+    }
+
+    .character-bob {
+      animation: gentleBob 3.4s ease-in-out infinite;
+    }
+
+    .heart-beat {
+      animation: pulseHeart 1.5s ease-in-out infinite;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall linear forwards;
+    }
+
+    /* Smooth pastel glass card surface */
+    .pastel-glass {
+      background: rgba(255, 253, 251, 0.92);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 214, 224, 0.85);
+    }
+
+    /* Dodging button smooth transition */
+    #no-btn {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, font-size 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#FFF9F5] via-[#FFEFE8] to-[#FFE3EC] text-cocoa font-sans antialiased overflow-x-hidden relative selection:bg-blush selection:text-cocoa">
+
+  <!-- Background floating hearts container -->
+  <div id="floating-hearts-bg" class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- Confetti celebration container -->
+  <div id="confetti-container" class="fixed inset-0 overflow-hidden pointer-events-none z-50" aria-hidden="true"></div>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-6 sm:py-10">
+
+    <!-- Top Status Badge -->
+    <div class="w-full max-w-2xl flex items-center justify-between mb-3 sm:mb-4 px-1">
+      <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-cocoaLight bg-white/80 border border-blush px-3 py-1.5 rounded-full shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-roseDeep animate-pulse"></span>
+        โหมดง้อแฟนสุดน่ารัก
+      </span>
+    </div>
+
+    <!-- Main Apology Card -->
+    <main id="main-apology-card" class="w-full max-w-2xl pastel-glass rounded-3xl shadow-card p-5 sm:p-8 md:p-10 relative">
+
+      <!-- Character Switcher Pills (Pleading Bear / Puppy / Cat) -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+        <button
+          type="button"
+          data-char="bear"
+          class="char-tab px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-roseDeep text-white shadow-sm transition cursor-pointer"
+        >
+          🐻 น้องหมีถือหัวใจ
+        </button>
+        <button
+          type="button"
+          data-char="puppy"
+          class="char-tab px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-white text-cocoaLight hover:bg-peach border border-blush transition cursor-pointer"
+        >
+          🐶 น้องหมาตาแป๋ว
+        </button>
+        <button
+          type="button"
+          data-char="cat"
+          class="char-tab px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-white text-cocoaLight hover:bg-peach border border-blush transition cursor-pointer"
+        >
+          🐱 น้องแมวอ้อน
+        </button>
+      </div>
+
+      <!-- Cute SVG Character Illustration -->
+      <div class="flex justify-center my-2 sm:my-3">
+        <div class="character-bob w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center">
+
+          <!-- 1. Cute Bear Holding a Heart SVG -->
+          <svg id="svg-bear" viewBox="0 0 220 220" class="w-full h-full drop-shadow-md" role="img" aria-label="น้องหมีน่ารักถือหัวใจ">
+            <circle cx="56" cy="58" r="26" fill="#D99B72" />
+            <circle cx="56" cy="58" r="14" fill="#F6C6A5" />
+            <circle cx="164" cy="58" r="26" fill="#D99B72" />
+            <circle cx="164" cy="58" r="14" fill="#F6C6A5" />
+
+            <ellipse cx="110" cy="156" rx="48" ry="44" fill="#E3A882" />
+            <ellipse cx="110" cy="158" rx="30" ry="28" fill="#FFF3EA" />
+
+            <ellipse cx="110" cy="96" rx="56" ry="48" fill="#E3A882" />
+
+            <ellipse cx="72" cy="108" rx="10" ry="6.5" fill="#FF9EB5" opacity="0.75" />
+            <ellipse cx="148" cy="108" rx="10" ry="6.5" fill="#FF9EB5" opacity="0.75" />
+
+            <circle cx="88" cy="92" r="8.5" fill="#4A2E2B" />
+            <circle cx="85" cy="89" r="3.2" fill="#FFFFFF" />
+            <circle cx="91" cy="95" r="1.5" fill="#FFFFFF" />
+
+            <circle cx="132" cy="92" r="8.5" fill="#4A2E2B" />
+            <circle cx="129" cy="89" r="3.2" fill="#FFFFFF" />
+            <circle cx="135" cy="95" r="1.5" fill="#FFFFFF" />
+
+            <path d="M77 79 Q87 74 95 80" stroke="#9C6444" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M143 79 Q133 74 125 80" stroke="#9C6444" stroke-width="3" stroke-linecap="round" fill="none" />
+
+            <ellipse cx="110" cy="105" rx="16" ry="12" fill="#FFF3EA" />
+            <ellipse cx="110" cy="101" rx="6" ry="4.2" fill="#4A2E2B" />
+            <path d="M103 109 Q106.5 114 110 109 Q113.5 114 117 109" stroke="#4A2E2B" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+            <ellipse cx="74" cy="148" rx="16" ry="11" transform="rotate(-20 74 148)" fill="#D99B72" />
+            <ellipse cx="146" cy="148" rx="16" ry="11" transform="rotate(20 146 148)" fill="#D99B72" />
+
+            <g class="heart-beat" style="transform-origin: 110px 152px;">
+              <path d="M110 172 C110 172 82 154 82 137 C82 128 89 123 97 123 C103 123 108 127 110 131 C112 127 117 123 123 123 C131 123 138 128 138 137 C138 154 110 172 110 172 Z" fill="#FF6B8B" />
+              <circle cx="95" cy="133" r="3.5" fill="#FFB3C6" opacity="0.85" />
+            </g>
+
+            <ellipse cx="82" cy="196" rx="18" ry="10" fill="#D99B72" />
+            <ellipse cx="138" cy="196" rx="18" ry="10" fill="#D99B72" />
+          </svg>
+
+          <!-- 2. Cute Puppy SVG (Hidden initially) -->
+          <svg id="svg-puppy" viewBox="0 0 220 220" class="w-full h-full drop-shadow-md hidden" role="img" aria-label="น้องหมาน่ารักอ้อนขอโทษ">
+            <ellipse cx="52" cy="104" rx="20" ry="38" transform="rotate(14 52 104)" fill="#C68B59" />
+            <ellipse cx="168" cy="104" rx="20" ry="38" transform="rotate(-14 168 104)" fill="#C68B59" />
+
+            <ellipse cx="110" cy="158" rx="44" ry="40" fill="#F3D5B5" />
+            <ellipse cx="110" cy="162" rx="26" ry="25" fill="#FFFBF5" />
+
+            <ellipse cx="110" cy="96" rx="52" ry="46" fill="#F3D5B5" />
+            <circle cx="132" cy="92" r="18" fill="#C68B59" opacity="0.85" />
+
+            <ellipse cx="73" cy="108" rx="9" ry="5.5" fill="#FF9EB5" opacity="0.7" />
+            <ellipse cx="147" cy="108" rx="9" ry="5.5" fill="#FF9EB5" opacity="0.7" />
+
+            <circle cx="88" cy="92" r="8" fill="#3D2824" />
+            <circle cx="85.5" cy="89.5" r="3" fill="#FFFFFF" />
+            <circle cx="132" cy="92" r="8" fill="#3D2824" />
+            <circle cx="129.5" cy="89.5" r="3" fill="#FFFFFF" />
+
+            <ellipse cx="110" cy="105" rx="7.5" ry="5.5" fill="#3D2824" />
+            <path d="M102 113 Q106 118 110 113 Q114 118 118 113" stroke="#3D2824" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+            <g class="heart-beat" style="transform-origin: 110px 154px;">
+              <path d="M110 172 C110 172 85 156 85 140 C85 132 91 127 98 127 C104 127 108 131 110 135 C112 131 116 127 122 127 C129 127 135 132 135 140 C135 156 110 172 110 172 Z" fill="#FB6F92" />
+            </g>
+
+            <ellipse cx="82" cy="196" rx="16" ry="9" fill="#E7BC91" />
+            <ellipse cx="138" cy="196" rx="16" ry="9" fill="#E7BC91" />
+          </svg>
+
+          <!-- 3. Cute Cat SVG (Hidden initially) -->
+          <svg id="svg-cat" viewBox="0 0 220 220" class="w-full h-full drop-shadow-md hidden" role="img" aria-label="น้องแมวอ้อนขอโทษ">
+            <polygon points="56,86 66,38 100,66" fill="#FFBE98" />
+            <polygon points="65,78 71,48 92,66" fill="#FFD6E0" />
+            <polygon points="164,86 154,38 120,66" fill="#FFBE98" />
+            <polygon points="155,78 149,48 128,66" fill="#FFD6E0" />
+
+            <ellipse cx="110" cy="158" rx="43" ry="39" fill="#FFBE98" />
+            <ellipse cx="110" cy="162" rx="25" ry="24" fill="#FFF8F3" />
+
+            <ellipse cx="110" cy="98" rx="54" ry="44" fill="#FFBE98" />
+
+            <line x1="44" y1="98" x2="68" y2="101" stroke="#8C6566" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="46" y1="109" x2="68" y2="108" stroke="#8C6566" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="176" y1="98" x2="152" y2="101" stroke="#8C6566" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="174" y1="109" x2="152" y2="108" stroke="#8C6566" stroke-width="2.2" stroke-linecap="round" />
+
+            <ellipse cx="73" cy="108" rx="9" ry="5.5" fill="#FF8FAB" opacity="0.7" />
+            <ellipse cx="147" cy="108" rx="9" ry="5.5" fill="#FF8FAB" opacity="0.7" />
+
+            <circle cx="88" cy="94" r="8" fill="#3D2824" />
+            <circle cx="85.5" cy="91.5" r="3" fill="#FFFFFF" />
+            <circle cx="132" cy="94" r="8" fill="#3D2824" />
+            <circle cx="129.5" cy="91.5" r="3" fill="#FFFFFF" />
+
+            <polygon points="105,103 115,103 110,109" fill="#FF758F" />
+            <path d="M102 112 Q106 117 110 111 Q114 117 118 112" stroke="#3D2824" stroke-width="2.4" stroke-linecap="round" fill="none" />
+
+            <g class="heart-beat" style="transform-origin: 110px 154px;">
+              <path d="M110 172 C110 172 86 156 86 141 C86 133 92 128 99 128 C104 128 108 132 110 135 C112 132 116 128 121 128 C128 128 134 133 134 141 C134 156 110 172 110 172 Z" fill="#FF6B8B" />
+            </g>
+
+            <ellipse cx="83" cy="195" rx="16" ry="9" fill="#F7A97E" />
+            <ellipse cx="137" cy="195" rx="16" ry="9" fill="#F7A97E" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Main Apology Heading & Sweet Message (Fixed / Locked) -->
+      <div class="text-center space-y-3 mb-7">
+        <h1 id="apology-headline" class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-cocoa leading-snug">
+          ขอโทษนะคั้บแฟนแฟน
+        </h1>
+        <p id="apology-subtext" class="text-sm sm:text-base md:text-lg text-cocoaLight max-w-xl mx-auto leading-relaxed">
+          เค้ารู้สึกผิดมากๆเลยคั้บ เค้ามาง้อแฟนๆ แฟนแฟนยิ้มได้แน้วคั้บ💐
+        </p>
+      </div>
+
+      <!-- Treat Choices Section (Ordered 1 to 5) -->
+      <section class="bg-cream/90 border border-blush rounded-2xl p-4 sm:p-5 mb-7 shadow-sm" aria-labelledby="treat-menu-title">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+          <h2 id="treat-menu-title" class="font-display text-base sm:text-lg font-semibold text-cocoa flex items-center gap-2">
+            <span>🎁 ตัวเลือกง้อคนดี (จิ้มเลือกได้เลย!)</span>
+          </h2>
+          <span class="text-xs text-cocoaLight">เลือกได้หลายอย่างนะ ง้อเต็มที่!</span>
+        </div>
+
+        <div id="treat-options" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            data-treat="1.เต้น"
+            class="treat-item group flex flex-col items-center justify-center p-3 rounded-2xl bg-white hover:bg-peach/70 active:scale-95 border border-blush text-center transition shadow-xs cursor-pointer"
+          >
+            <span class="text-2xl mb-1 group-hover:scale-110 transition-transform">💃</span>
+            <span class="text-xs sm:text-sm font-medium text-cocoa">1.เต้น</span>
+          </button>
+
+          <button
+            type="button"
+            data-treat="2.ซื้อขนม"
+            class="treat-item group flex flex-col items-center justify-center p-3 rounded-2xl bg-white hover:bg-peach/70 active:scale-95 border border-blush text-center transition shadow-xs cursor-pointer"
+          >
+            <span class="text-2xl mb-1 group-hover:scale-110 transition-transform">🍰</span>
+            <span class="text-xs sm:text-sm font-medium text-cocoa">2.ซื้อขนม</span>
+          </button>
+
+          <button
+            type="button"
+            data-treat="3.กอด"
+            class="treat-item group flex flex-col items-center justify-center p-3 rounded-2xl bg-white hover:bg-peach/70 active:scale-95 border border-blush text-center transition shadow-xs cursor-pointer"
+          >
+            <span class="text-2xl mb-1 group-hover:scale-110 transition-transform">🤗</span>
+            <span class="text-xs sm:text-sm font-medium text-cocoa">3.กอด</span>
+          </button>
+
+          <button
+            type="button"
+            data-treat="4.หอมแจ้ม"
+            class="treat-item group flex flex-col items-center justify-center p-3 rounded-2xl bg-white hover:bg-peach/70 active:scale-95 border border-blush text-center transition shadow-xs cursor-pointer"
+          >
+            <span class="text-2xl mb-1 group-hover:scale-110 transition-transform">😘</span>
+            <span class="text-xs sm:text-sm font-medium text-cocoa">4.หอมแจ้ม</span>
+          </button>
+
+          <button
+            type="button"
+            data-treat="5.พาไปอีท"
+            class="treat-item group flex flex-col items-center justify-center p-3 rounded-2xl bg-white hover:bg-peach/70 active:scale-95 border border-blush text-center transition shadow-xs cursor-pointer"
+          >
+            <span class="text-2xl mb-1 group-hover:scale-110 transition-transform">🍽️</span>
+            <span class="text-xs sm:text-sm font-medium text-cocoa">5.พาไปอีท</span>
+          </button>
+        </div>
+
+        <!-- Selected Treat Summary Line -->
+        <div id="treat-status" class="mt-3 min-h-[28px] text-center text-xs sm:text-sm font-medium text-roseDeep">
+          ยังไม่ได้เลือกตัวเลือกง้อเลย ลองจิ้มดูสิคนดี ✨
+        </div>
+      </section>
+
+      <!-- Forgiven Yet? Interactive Section -->
+      <section class="text-center space-y-4">
+        <p class="font-display text-lg sm:text-xl font-semibold text-cocoa">
+          หายงอนยัง? 🥺💖
+        </p>
+
+        <!-- Playful funny status text when trying to click "ยังไม่หายงอน" -->
+        <div id="dodge-message" class="min-h-[24px] text-xs sm:text-sm font-medium text-cocoaLight"></div>
+
+        <!-- Button Arena -->
+        <div id="button-arena" class="relative min-h-[120px] sm:min-h-[96px] flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
+          <!-- Forgiven Button -->
+          <button
+            id="yes-btn"
+            type="button"
+            class="px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-roseSoft to-roseDeep hover:from-roseDeep hover:to-[#F4527E] text-white font-display text-base sm:text-lg font-bold shadow-soft hover:shadow-lg active:scale-95 transition-all cursor-pointer z-20"
+          >
+            หายงอนแล้ว 💕
+          </button>
+
+          <!-- Playful Still Mad Button -->
+          <button
+            id="no-btn"
+            type="button"
+            class="px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-white hover:bg-peach text-cocoaLight font-medium text-sm sm:text-base border border-blush shadow-xs cursor-pointer z-10"
+          >
+            ยังไม่หายงอน
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sweet Celebration View (Hidden until "หายงอนแล้ว 💕" is clicked) -->
+    <section id="celebration-card" class="hidden w-full max-w-2xl pastel-glass rounded-3xl shadow-card p-6 sm:p-10 text-center space-y-5">
+      <div class="text-5xl sm:text-6xl heart-beat inline-block">🥰🎉</div>
+
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-roseDeep">
+        เย้! หายงอนแล้วจริงๆ ด้วย 💕
+      </h2>
+
+      <p id="celebration-subtext" class="text-sm sm:text-base md:text-lg text-cocoa leading-relaxed max-w-lg mx-auto">
+        ขอบคุณนะคั้บแฟนแฟนที่ใจดีกับเค้าเสมอ รักแฟนแฟนที่สุดในโลกเลย เดี๋ยวรีบจัดตามสัญญาเลยนะคั้บ 💐
+      </p>
+
+      <!-- Summary of Chosen Treats -->
+      <div class="bg-cream border border-blush rounded-2xl p-4 max-w-md mx-auto">
+        <p class="text-xs sm:text-sm font-semibold text-cocoa mb-2">🎁 ตัวเลือกง้อที่คนดีเลือกไว้:</p>
+        <div id="chosen-treats-summary" class="flex flex-wrap justify-center gap-2 text-xs sm:text-sm text-roseDeep font-medium">
+          <span class="bg-white px-3 py-1 rounded-full border border-blush">ยังไม่ได้เลือก</span>
+        </div>
+      </div>
+
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="more-hearts-btn"
+          type="button"
+          class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-roseSoft to-roseDeep text-white font-display text-sm sm:text-base font-semibold shadow-soft hover:opacity-95 active:scale-95 transition cursor-pointer"
+        >
+          โปรยหัวใจให้อีกที ✨
+        </button>
+        <button
+          id="reset-apology-btn"
+          type="button"
+          class="px-5 py-2.5 rounded-2xl bg-white hover:bg-peach text-cocoa text-sm sm:text-base font-medium border border-blush active:scale-95 transition cursor-pointer"
+        >
+          กลับไปหน้าแรกลองใหม่
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="mt-5 text-center text-xs text-cocoaLight/80">
+      ทำด้วยใจทั้งหมดเลยนะ • รักแฟนแฟนที่สุดเลย 💌
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * Ordered list of choices to preserve exact display order when summarized.
+     */
+    const ORDERED_TREATS = ['1.เต้น', '2.ซื้อขนม', '3.กอด', '4.หอมแจ้ม', '5.พาไปอีท'];
+
+    const FUNNY_DODGE_MESSAGES = [
+      'อุ๊ย! ปุ่มนี้ลื่นจัง กดข้างซ้ายดีกว่านะ 🥺',
+      'ยังไม่หายงอนจริงหรอ? งั้นแถมชานมให้อีกแก้วเลย 🧋',
+      'ปุ่มนี้เขินแล้วเลยหนีไปหลบมุมนู้นนน 🙈',
+      'งอนนานเดี๋ยวแก้มป่องกว่าเดิมนะคนดี 😚',
+      'เค้ายอมแล้วจ้า ยกธงขาวแล้ว กด "หายงอนแล้ว" เถอะน้า 💕',
+      'กดไม่โดนหรอก ปุ่มนี้มีพลังวิเศษหลบคนงอน ✨',
+    ];
+
+    const FUNNY_BUTTON_LABELS = [
+      'ยังไม่หายงอน',
+      'ยังงอนอยู่นิดนึง',
+      'งอนต่ออีกนิดนะ',
+      'ไม่ยอมหรอก!',
+      'กดไม่โดนหรอก 😜',
+      'ยอมใจอ่อนแล้วก็ได้ 💕',
+    ];
+
+    let selectedTreats = new Set();
+    let dodgeCount = 0;
+
+    // DOM Elements
+    const floatingHeartsBg = document.getElementById('floating-hearts-bg');
+    const confettiContainer = document.getElementById('confetti-container');
+    const mainApologyCard = document.getElementById('main-apology-card');
+    const celebrationCard = document.getElementById('celebration-card');
+
+    const yesBtn = document.getElementById('yes-btn');
+    const noBtn = document.getElementById('no-btn');
+    const buttonArena = document.getElementById('button-arena');
+    const dodgeMessage = document.getElementById('dodge-message');
+
+    const treatItems = document.querySelectorAll('.treat-item');
+    const treatStatus = document.getElementById('treat-status');
+    const chosenTreatsSummary = document.getElementById('chosen-treats-summary');
+
+    const charTabs = document.querySelectorAll('.char-tab');
+    const svgBear = document.getElementById('svg-bear');
+    const svgPuppy = document.getElementById('svg-puppy');
+    const svgCat = document.getElementById('svg-cat');
+
+    const moreHeartsBtn = document.getElementById('more-hearts-btn');
+    const resetApologyBtn = document.getElementById('reset-apology-btn');
+
+    /**
+     * Returns selected treats sorted according to ORDERED_TREATS.
+     */
+    function getOrderedSelectedTreats() {
+      return ORDERED_TREATS.filter((item) => selectedTreats.has(item));
+    }
+
+    /**
+     * Spawns soft floating pastel hearts in the background.
+     */
+    function initFloatingHearts() {
+      const heartSymbols = ['💕', '💗', '💖', '🌸', '🤍', '✨'];
+      const count = 18;
+
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'floating-heart select-none';
+        heart.textContent = heartSymbols[i % heartSymbols.length];
+
+        const leftPercent = Math.random() * 100;
+        const duration = 8 + Math.random() * 8;
+        const delay = Math.random() * 10;
+        const size = 16 + Math.random() * 16;
+
+        heart.style.left = `${leftPercent}%`;
+        heart.style.fontSize = `${size}px`;
+        heart.style.animationDuration = `${duration}s`;
+        heart.style.animationDelay = `-${delay}s`;
+
+        floatingHeartsBg.appendChild(heart);
+      }
+    }
+
+    /**
+     * Triggers celebratory confetti and floating hearts on forgiveness.
+     */
+    function launchCelebrationBurst(pieceCount = 55) {
+      const colors = ['#FF8FAB', '#FB6F92', '#FFB3C6', '#FFD6A5', '#BDE0FE', '#CDB4DB'];
+      const shapes = ['❤️', '💖', '✨', '🎉', '🌸', '💕'];
+
+      for (let i = 0; i < pieceCount; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+
+        const useEmoji = i % 2 === 0;
+        if (useEmoji) {
+          piece.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+          piece.style.fontSize = `${16 + Math.random() * 14}px`;
+        } else {
+          piece.style.width = `${8 + Math.random() * 8}px`;
+          piece.style.height = `${10 + Math.random() * 10}px`;
+          piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.borderRadius = Math.random() > 0.5 ? '9999px' : '3px';
+        }
+
+        piece.style.left = `${Math.random() * 100}vw`;
+        const duration = 2.2 + Math.random() * 2.3;
+        const delay = Math.random() * 0.6;
+
+        piece.style.animationDuration = `${duration}s`;
+        piece.style.animationDelay = `${delay}s`;
+
+        confettiContainer.appendChild(piece);
+
+        setTimeout(() => {
+          piece.remove();
+        }, (duration + delay + 0.3) * 1000);
+      }
+    }
+
+    /**
+     * Switches between Bear, Puppy, and Cat SVG illustrations.
+     */
+    function switchCharacter(charType) {
+      svgBear.classList.toggle('hidden', charType !== 'bear');
+      svgPuppy.classList.toggle('hidden', charType !== 'puppy');
+      svgCat.classList.toggle('hidden', charType !== 'cat');
+
+      charTabs.forEach((tab) => {
+        const isSelected = tab.dataset.char === charType;
+        if (isSelected) {
+          tab.classList.add('bg-roseDeep', 'text-white', 'shadow-sm');
+          tab.classList.remove('bg-white', 'text-cocoaLight', 'border', 'border-blush');
+        } else {
+          tab.classList.remove('bg-roseDeep', 'text-white', 'shadow-sm');
+          tab.classList.add('bg-white', 'text-cocoaLight', 'border', 'border-blush');
+        }
+      });
+    }
+
+    /**
+     * Handles selecting/deselecting choices from the 5-option list.
+     */
+    function handleTreatClick(buttonEl) {
+      const treatName = buttonEl.dataset.treat;
+      if (!treatName) return;
+
+      if (selectedTreats.has(treatName)) {
+        selectedTreats.delete(treatName);
+        buttonEl.classList.remove('bg-roseSoft/25', 'border-roseDeep', 'ring-2', 'ring-roseSoft/50');
+        buttonEl.classList.add('bg-white', 'border-blush');
+      } else {
+        selectedTreats.add(treatName);
+        buttonEl.classList.remove('bg-white', 'border-blush');
+        buttonEl.classList.add('bg-roseSoft/25', 'border-roseDeep', 'ring-2', 'ring-roseSoft/50');
+      }
+
+      updateTreatStatusText();
+    }
+
+    /**
+     * Updates the live summary line below the 5 choices.
+     */
+    function updateTreatStatusText() {
+      const ordered = getOrderedSelectedTreats();
+      if (ordered.length === 0) {
+        treatStatus.textContent = 'ยังไม่ได้เลือกตัวเลือกง้อเลย ลองจิ้มดูสิคนดี ✨';
+        return;
+      }
+      treatStatus.textContent = `เลือกแล้ว ${ordered.length} อย่าง: ${ordered.join(', ')} 💖`;
+    }
+
+    /**
+     * Moves or shrinks the playful "ยังไม่หายงอน" button away from cursor/touch/click.
+     */
+    function dodgeNoButton(event) {
+      if (event && event.cancelable) {
+        event.preventDefault();
+      }
+
+      dodgeCount += 1;
+
+      const msgIndex = (dodgeCount - 1) % FUNNY_DODGE_MESSAGES.length;
+      dodgeMessage.textContent = FUNNY_DODGE_MESSAGES[msgIndex];
+
+      const labelIndex = Math.min(dodgeCount, FUNNY_BUTTON_LABELS.length - 1);
+      noBtn.textContent = FUNNY_BUTTON_LABELS[labelIndex];
+
+      const arenaRect = buttonArena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxOffsetX = Math.max(45, (arenaRect.width - btnRect.width) * 0.42);
+      const maxOffsetY = Math.max(24, (arenaRect.height - btnRect.height) * 0.45);
+
+      const randomX = (Math.random() * 2 - 1) * maxOffsetX;
+      const randomY = (Math.random() * 2 - 1) * maxOffsetY;
+
+      const scale = Math.max(0.76, 1 - dodgeCount * 0.04);
+
+      noBtn.style.transform = `translate(${randomX.toFixed(1)}px, ${randomY.toFixed(1)}px) scale(${scale.toFixed(2)})`;
+
+      const yesScale = Math.min(1.12, 1 + dodgeCount * 0.02);
+      yesBtn.style.transform = `scale(${yesScale.toFixed(2)})`;
+    }
+
+    /**
+     * Transitions to the sweet celebration view and shows selected choices.
+     */
+    function handleForgiven() {
+      const ordered = getOrderedSelectedTreats();
+      chosenTreatsSummary.innerHTML = '';
+
+      if (ordered.length === 0) {
+        const badge = document.createElement('span');
+        badge.className = 'bg-white px-3 py-1 rounded-full border border-blush';
+        badge.textContent = 'ไม่ได้เลือกตัวเลือกพิเศษ (หายงอนให้เลย 💕)';
+        chosenTreatsSummary.appendChild(badge);
+      } else {
+        ordered.forEach((treat) => {
+          const badge = document.createElement('span');
+          badge.className = 'bg-white px-3 py-1 rounded-full border border-blush';
+          badge.textContent = treat;
+          chosenTreatsSummary.appendChild(badge);
+        });
+      }
+
+      mainApologyCard.classList.add('hidden');
+      celebrationCard.classList.remove('hidden');
+      launchCelebrationBurst(65);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Resets back to the main apology card.
+     */
+    function resetApologyView() {
+      celebrationCard.classList.add('hidden');
+      mainApologyCard.classList.remove('hidden');
+      dodgeCount = 0;
+      dodgeMessage.textContent = '';
+      noBtn.textContent = 'ยังไม่หายงอน';
+      noBtn.style.transform = 'translate(0px, 0px) scale(1)';
+      yesBtn.style.transform = 'scale(1)';
+    }
+
+    // Event Listeners
+    window.addEventListener('DOMContentLoaded', () => {
+      initFloatingHearts();
+
+      charTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          switchCharacter(tab.dataset.char);
+        });
+      });
+
+      treatItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          handleTreatClick(item);
+        });
+      });
+
+      yesBtn.addEventListener('click', handleForgiven);
+
+      noBtn.addEventListener('mouseenter', dodgeNoButton);
+      noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+      noBtn.addEventListener('click', dodgeNoButton);
+
+      moreHeartsBtn.addEventListener('click', () => launchCelebrationBurst(45));
+      resetApologyBtn.addEventListener('click', resetApologyView);
+    });
+  </script>
+</body>
+</html>
